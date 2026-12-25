@@ -71,8 +71,10 @@ runs:
         name: ${{ inputs.cachix-name }}
         authToken: ${{ inputs.cachix-auth-token }}
 
+    # Pinned so a broken devenv in nixpkgs-unstable can't fail every consumer (NixOS/nixpkgs#606560).
+    # Before bumping the revision, check that cache.nixos.org has its devenv prebuilt.
     - name: Install devenv
-      run: nix profile install nixpkgs#devenv
+      run: nix profile add github:NixOS/nixpkgs/5845f98838c97f955775009bea141c8e442b692c#devenv
       shell: bash
 
     - name: Setup GPG
